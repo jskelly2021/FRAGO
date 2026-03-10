@@ -5,19 +5,17 @@
 const int screenWidth = 900;
 const int screenHeight = 600;
 
+
 int main() {
-    
-    SetConfigFlags(FLAG_WINDOW_RESIZABLE);
     InitWindow(screenWidth, screenHeight, "FRAGO");
     
     int monitor = GetCurrentMonitor();
-
+    
+    SetWindowPosition(0, 0);
     SetWindowSize(GetMonitorWidth(monitor), GetMonitorHeight(monitor));
     SetWindowMinSize(GetMonitorWidth(monitor), GetMonitorHeight(monitor));
 
     SetWindowMinSize(screenWidth, screenHeight);
-
-    SetWindowPosition(0, 0);
 
     SetTargetFPS(60);
 
@@ -25,7 +23,6 @@ int main() {
 
     while (!WindowShouldClose()) {
         BeginDrawing();
-
         
         ClearBackground(BLACK);
         

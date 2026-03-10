@@ -20,15 +20,19 @@
 
 class Grid {
 public:
+    Grid grid(int screenWidth, int screenHeight);
     void draw();
 
 private:
-    const int gw = 32;
-    const int gh = 32;
+    const int gw = 16;
+    const int gh = 16;
 
-    const int tileSize = 20;
+    const int tileSize = 40;
     const double gridPadding = 0.1;
     const double gridBorderWidth = 1;
+
+    double leftEdge;
+    double topEdge;
 
     void drawGridLines();
     void drawGridNumbers();
