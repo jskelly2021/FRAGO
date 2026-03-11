@@ -1,5 +1,6 @@
 #include "raylib.h"
 #include "grid.h"
+#include "squad.h"
 
 #include "printf.h"
 #include <vector>
@@ -24,7 +25,14 @@ int main() {
     int gridPosX = 100;
     int gridPosY = 100;
 
-    Grid grid(gridPosX, gridPosY, "../assets/grid-1.txt");
+    Grid grid(gridPosX, gridPosY, "../assets/grid-2.txt");
+
+    Squad* squadA = new Squad({8, 14});
+    Squad* squadB = new Squad({10, 12});
+
+    grid.insertSquad(squadA);
+    grid.insertSquad(squadB);
+
 
     while (!WindowShouldClose()) {
         BeginDrawing();
@@ -35,6 +43,9 @@ int main() {
 
         EndDrawing();
     }
+
+    delete squadA;
+    delete squadB;
 
     CloseWindow();
 

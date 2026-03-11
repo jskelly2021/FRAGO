@@ -6,6 +6,16 @@ Grid::Grid(double x, double y, std::string gridname) : x(x), y(y), gridName(grid
 }
 
 
+void Grid::insertSquad(Squad* squad) {
+    int posX = static_cast<int>(squad->position.x);
+    int posY = static_cast<int>(squad->position.y);
+
+    if (posY >= 0 && posY < gh && posX >= 0 && posX < gw) {
+        tiles[posY][posX].setUnit(squad);
+    }
+}
+
+
 void Grid::draw() {
     for (int i = 0; i < gh; i++) {
         for (int j = 0; j < gw; j++) {

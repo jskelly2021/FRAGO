@@ -3,6 +3,7 @@
 #include "raylib.h"
 #include "util.h"
 #include "tile.h"
+#include "squad.h"
 
 #include <fstream>
 #include <string>
@@ -25,6 +26,7 @@
 class Grid {
 public:
     Grid(double posX, double posY, std::string gridname);
+    void insertSquad(Squad* squad);
     void draw();
 
 private:
@@ -34,7 +36,6 @@ private:
 
     double x = 0;
     double y = 0;
-
 
     TileGrid tiles;
 
