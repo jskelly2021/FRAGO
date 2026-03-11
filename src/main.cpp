@@ -19,13 +19,19 @@ int main() {
 
     SetTargetFPS(60);
 
-    Grid grid;
+    Grid grid(100,100);
+
+    int x = 100;
+    int y = 100;
+
+    char content = 'O';
+    int tileSize = 40;
 
     while (!WindowShouldClose()) {
         BeginDrawing();
-        
+
         ClearBackground(BLACK);
-        
+
         grid.draw();
 
         EndDrawing();
