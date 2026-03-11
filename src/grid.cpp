@@ -1,14 +1,10 @@
 #include "grid.h"
-#include "printf.h"
 
-Grid::Grid(double x, double y) : x(x), y(y) {
-    for (int i = 0; i < gh; i++) {
-        for (int j = 0; j < gw; j++) {
-            tiles.push_back(std::vector<Tile>());
-            tiles[i].push_back(Tile(x + j * tileSize, y + i * tileSize, '#'));
-        }
-    }
+
+Grid::Grid(double x, double y, std::string gridname) : x(x), y(y), gridName(gridname) {
+    loadGrid();
 }
+
 
 void Grid::draw() {
     for (int i = 0; i < gh; i++) {
@@ -23,20 +19,22 @@ void Grid::draw() {
 
 void Grid::drawGridNumbers() {
 
-    for (int i = 0; i < gh; i++) {
+    Font font = GetFontDefault();
 
-        Vector2 labelSize = MeasureTextEx(GetFontDefault(), TextFormat("%d", i), 20, 0.0f);
+    for (int i = 0; i < gh; i++) {
+        const char* num = TextFormat("%d", i);
+        Vector2 labelSize = MeasureTextEx(font, num, 20, 0.0f);
 
         DrawText(
-            TextFormat("%d", i),
+            num,
             x - tileSize,
             y + (i * tileSize) + (tileSize / 2) - (labelSize.y / 2),
             20,
             LIGHTGRAY
         );
-        
+
         DrawText(
-            TextFormat("%d", i),
+            num,
             x + (i * tileSize) + (tileSize / 2) - (labelSize.x / 2),
             y - tileSize,
             20,
@@ -44,4 +42,26 @@ void Grid::drawGridNumbers() {
         );
 
     }
+}
+
+
+void Grid::loadGrid() {
+    std::ifstream file(gridName);
+    if (!file.is_open()) {
+        return;
+    }
+
+    file >> gh >> gw; 
+
+    tiles = TileGrid(gh, std::vector<Tile>(gw, Tile(0, 0, '.')));
+
+    for (int i = 0; i < gh; i++) {
+        for (int j = 0; j < gw; j++) {
+            char content;
+            file >> content;
+            tiles[i][j] = Tile(x + j * tileSize, y + i * tileSize, content);
+        }
+    }
+
+    file.close();
 }

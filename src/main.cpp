@@ -1,6 +1,8 @@
 #include "raylib.h"
-#include "printf.h"
 #include "grid.h"
+
+#include "printf.h"
+#include <vector>
 
 const int screenWidth = 900;
 const int screenHeight = 600;
@@ -19,13 +21,10 @@ int main() {
 
     SetTargetFPS(60);
 
-    Grid grid(100,100);
+    int gridPosX = 100;
+    int gridPosY = 100;
 
-    int x = 100;
-    int y = 100;
-
-    char content = 'O';
-    int tileSize = 40;
+    Grid grid(gridPosX, gridPosY, "../assets/grid-1.txt");
 
     while (!WindowShouldClose()) {
         BeginDrawing();
