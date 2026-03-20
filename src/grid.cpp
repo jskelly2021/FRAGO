@@ -1,7 +1,7 @@
 #include "grid.h"
 
 
-Grid::Grid(double x, double y, std::string gridname) : x(x), y(y), gridName(gridname) {
+Grid::Grid(int x, int y, std::string gridname) : x(x), y(y), gridName(gridname) {
     loadGrid();
 }
 
@@ -11,14 +11,14 @@ void Grid::insertSquad(Squad* squad) {
     int posY = static_cast<int>(squad->position.y);
 
     if (posY >= 0 && posY < gh && posX >= 0 && posX < gw) {
-        tiles[posY][posX].setUnit(squad);
+        tiles[posX][posY].setUnit(squad);
     }
 }
 
 
 void Grid::draw() {
-    for (int i = 0; i < gh; i++) {
-        for (int j = 0; j < gw; j++) {
+    for (int i = 0; i < gw; i++) {
+        for (int j = 0; j < gh; j++) {
             tiles[i][j].draw(tileSize);
         }
     }
@@ -42,15 +42,19 @@ void Grid::drawGridNumbers() {
             20,
             LIGHTGRAY
         );
+    }
+
+    for (int j = 0; j < gw; j++) {
+        const char* num = TextFormat("%d", j);
+        Vector2 labelSize = MeasureTextEx(font, num, 20, 0.0f);
 
         DrawText(
             num,
-            x + (i * tileSize) + (tileSize / 2) - (labelSize.x / 2),
+            x + (j * tileSize) + (tileSize / 2) - (labelSize.x / 2),
             y - tileSize,
             20,
             LIGHTGRAY
         );
-
     }
 }
 
@@ -61,15 +65,15 @@ void Grid::loadGrid() {
         return;
     }
 
-    file >> gh >> gw; 
+    file >> gw >> gh; 
 
     tiles = TileGrid(gh, std::vector<Tile>(gw, Tile(0, 0, '.')));
 
-    for (int i = 0; i < gh; i++) {
-        for (int j = 0; j < gw; j++) {
+    for (int i = 0; i < gw; i++) {
+        for (int j = 0; j < gh; j++) {
             char content;
             file >> content;
-            tiles[i][j] = Tile(x + j * tileSize, y + i * tileSize, content);
+            tiles[i][j] = Tile(x + i * tileSize, y + j * tileSize, content);
         }
     }
 
